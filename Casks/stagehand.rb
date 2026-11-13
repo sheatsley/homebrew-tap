@@ -1,6 +1,6 @@
 cask "stagehand" do
-  version "0.1.0"
-  sha256 "92e32727710c718d1fba0e8874cf64c7cb8e1f2b78f3ea29b52e0e0019fee506"
+  version "0.2.0"
+  sha256 "e4552e3835bcac165fa49d927367d6ffa69dc71c044524200ba59ccc129f155a"
 
   url "https://github.com/sheatsley/stagehand/releases/download/v#{version}/Stagehand-#{version}.zip"
   name "Stagehand"
@@ -21,6 +21,7 @@ cask "stagehand" do
 
   zap trash: [
     "~/Library/Application Support/Stagehand",
+    "~/Library/Logs/Stagehand",
     "~/Library/Preferences/me.sheatsley.stagehand.plist",
   ]
 
