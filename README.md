@@ -1,13 +1,53 @@
-# Homebrew
+# sheatsley/tap
 
-This repo contains ruby scripts that define [Homebrew
-formulae](https://brew.sh). Installation is straightforward: simply run `$ brew
-tap sheatsley/homebrew-formulae` to add my external tap. Then, any of the
-formulae listed below can be installed with `$ brew install [formula]`
+A [Homebrew](https://brew.sh) tap for software by Ryan Sheatsley. Everything here targets Macs with Apple silicon.
 
-## Formulae
+## Install
 
-Below are a list of available formulae through my tap:
+```sh
+brew tap sheatsley/tap
+```
 
-* [cli-thesaurus](https://github.com/sheatsley/thesaurus) - A command-line
-interface for Thesaurus.com
+Then install packages by name, or use the fully qualified name without tapping first:
+
+```sh
+brew install --cask sheatsley/tap/stagehand
+```
+
+## Packages
+
+| Package | Type | Description |
+| --- | --- | --- |
+| [Stagehand](https://github.com/sheatsley/stagehand) | cask, formula | Menu bar app that reconnects Sidecar and restores Stage Manager stages |
+
+Apps come in two forms:
+
+- **Cask** (`brew install --cask <name>`): installs the prebuilt app attached to the project's GitHub release.
+- **Formula** (`brew install <name>`): builds the same app from the release's source code on your Mac. This needs the Xcode Command Line Tools.
+
+The prebuilt apps are not notarized by Apple, so macOS blocks them the first time they open. To allow one, go to **System Settings → Privacy & Security** and click **Open Anyway**. Apps built from source by the formula don't trigger this.
+
+## Verifying
+
+Every commit in this tap is signed with key `D4FA4A5C5DA6CCB90433D9921A2405C9E6BFBE34` ([public key](https://sheatsley.me/public.asc)). Each cask and formula pins the SHA-256 of what it downloads, so a good signature on `HEAD` also covers the downloaded apps and source code. To check it yourself:
+
+```sh
+git -C "$(brew --repository sheatsley/tap)" verify-commit HEAD
+```
+
+## Maintaining
+
+Each project publishes its own releases and updates its cask and formula here. Stagehand's `make release`, for example, commits and pushes the new version to this tap after the checks below pass.
+
+Checks run locally instead of on GitHub Actions. They're the same `brew` commands that Homebrew's CI runs:
+
+```sh
+make check          # brew style, readall, audit --strict --online, livecheck
+make check-new      # also the stricter audit used for submissions to Homebrew itself
+make check-install  # also install, test, and uninstall each package
+make hooks          # run `make check` and require signed commits before every push
+```
+
+## License
+
+[BSD 2-Clause](LICENSE), the same license Homebrew uses. The license covers the formula and cask definitions in this repository. Each package has its own license.

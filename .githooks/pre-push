@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+#
+# This hook runs the tap's checks before every push, so nothing reaches GitHub
+# that Homebrew's own CI would reject. It also refuses to push commits that are
+# not signed, since the bootstrap only trusts a signed HEAD. Enable it once per
+# clone with `make hooks`; skip it for one push with `git push --no-verify`.
+set -euo pipefail
+
+# refuse unsigned commits among those being pushed
+zero="0000000000000000000000000000000000000000"
+while read -r _ local_sha _ remote_sha; do
+  [[ "$local_sha" == "$zero" ]] && continue
+  if [[ "$remote_sha" == "$zero" ]]; then
+    range="$local_sha"
+  else
+    range="$remote_sha..$local_sha"
+  fi
+  for commit in $(git rev-list "$range"); do
+    status="$(git log -1 --format=%G? "$commit")"
+    [[ "$status" == "G" ]] || { echo "pre-push: commit $commit is not signed by a trusted key (status '$status')" >&2; exit 1; }
+  done
+done
+
+# run the checks
+exec "$(git rev-parse --show-toplevel)/scripts/check.sh"
