@@ -4,14 +4,24 @@ A [Homebrew](https://brew.sh) tap for software by Ryan Sheatsley. Everything her
 
 ## Install
 
-```sh
-brew tap sheatsley/tap
-```
-
-Then install packages by name, or use the fully qualified name without tapping first:
+Install packages by their full name. This taps the repository and trusts only that package:
 
 ```sh
 brew install --cask sheatsley/tap/stagehand
+```
+
+Homebrew 6 and later ignore packages from taps you haven't trusted. To use short names (`brew install --cask stagehand`), trust the whole tap once:
+
+```sh
+brew tap sheatsley/tap
+brew trust sheatsley/tap
+```
+
+In a Brewfile, declare the trust on the tap so `brew bundle cleanup` keeps it:
+
+```ruby
+tap "sheatsley/tap", trusted: true
+cask "sheatsley/tap/stagehand"
 ```
 
 ## Packages

@@ -8,7 +8,9 @@
 #
 # By default it runs, for every formula and cask in the tap:
 #
-#     1. brew style      RuboCop with Homebrew's rules (formatting, stanza order)
+#     1. brew style      RuboCop with Homebrew's rules (formatting, stanza order),
+#                        on Formula/ and Casks/ only; this repo's own shell
+#                        scripts follow their author's style, not Homebrew's
 #     2. brew readall    every file loads without errors
 #     3. brew audit      --strict --online (URLs resolve, checksums, metadata)
 #     4. brew livecheck  new versions can be detected (required upstream)
@@ -27,6 +29,11 @@
 # brew audit only accepts tapped packages (not file paths), so if this checkout
 # is not the one Homebrew tapped, it is linked into Homebrew's taps under a
 # temporary name for the duration of the run and unlinked afterwards.
+#
+# Homebrew 6 ignores taps that have not been trusted (`brew trust`), so the tap
+# being checked is trusted first. For Homebrew's own clone that trust is kept
+# (it is your tap; the bootstrap's Brewfile declares the same trust); for the
+# temporary link it is removed again afterwards.
 #
 # usage: scripts/check.sh [--new] [--install]
 set -euo pipefail
@@ -109,9 +116,12 @@ main() {
     link="$(brew --repository)/Library/Taps/$USER_NAME/homebrew-check-$$"
     mkdir -p "$(dirname "$link")"
     ln -s "$REPO" "$link"
-    # shellcheck disable=SC2064  # expand $link now; it is local to main
-    trap "rm -f '$link'" EXIT
+    # shellcheck disable=SC2064  # expand $link and $TAP now; they are local to main
+    trap "brew untrust --tap '$TAP' >/dev/null 2>&1 || true; rm -f '$link'" EXIT
   fi
+
+  # trust the tap so Homebrew 6 loads its formulae and casks
+  brew trust --tap "$TAP" >/dev/null
   log "Checking $REPO as $TAP"
   formulae="$(packages Formula)"
   casks="$(packages Casks)"
@@ -122,7 +132,7 @@ main() {
 
   # style, loading, audit, and livecheck for the whole tap
   log "brew style"
-  brew style "$TAP"
+  brew style "$REPO/Formula" "$REPO/Casks"
   log "brew readall"
   brew readall --os=all --arch=all "$TAP"
   log "brew audit --strict --online"
