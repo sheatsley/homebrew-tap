@@ -1,6 +1,6 @@
 cask "stagehand" do
-  version "0.2.0"
-  sha256 "e4552e3835bcac165fa49d927367d6ffa69dc71c044524200ba59ccc129f155a"
+  version "0.3.0"
+  sha256 "863eafb1afd60a681b47ff1146d632f6442ba1e2fdbe14c81ea8036b6d158d38"
 
   url "https://github.com/sheatsley/stagehand/releases/download/v#{version}/Stagehand-#{version}.zip"
   name "Stagehand"
