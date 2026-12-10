@@ -30,15 +30,15 @@ brew "sheatsley/tap/gtok"
 
 | Package | Type | Description |
 | --- | --- | --- |
-| [Stagehand](https://github.com/sheatsley/stagehand) | cask, formula | Menu bar app that reconnects Sidecar and restores Stage Manager stages |
+| [Stagehand](https://github.com/sheatsley/stagehand) | cask | Menu bar app that reconnects Sidecar and restores Stage Manager stages |
 | [gtok](https://github.com/sheatsley/gtok) | formula | Command-line tool that injects GPG-encrypted Keychain tokens into a single command |
 
-Apps come in up to two forms:
+Packages come in two forms:
 
 - **Cask** (`brew install --cask <name>`): installs the prebuilt app attached to the project's GitHub release.
-- **Formula** (`brew install <name>`): builds the same app from the release's source code on your Mac. This needs the Xcode Command Line Tools.
+- **Formula** (`brew install <name>`): builds the tool from the release's source code on your Mac. This needs the Xcode Command Line Tools.
 
-The prebuilt apps are not notarized by Apple, so macOS blocks them the first time they open. To allow one, go to **System Settings → Privacy & Security** and click **Open Anyway**. Apps built from source by the formula don't trigger this.
+The prebuilt apps are not notarized by Apple, so macOS blocks them the first time they open. To allow one, go to **System Settings → Privacy & Security** and click **Open Anyway**.
 
 ## Verifying
 
@@ -50,7 +50,7 @@ git -C "$(brew --repository sheatsley/tap)" verify-commit HEAD
 
 ## Maintaining
 
-Each project publishes its own releases and updates its cask and formula here. Stagehand's `make release` and gtok's `scripts/update-tap.sh`, for example, commit and push the new version to this tap after the checks below pass.
+Each project publishes its own releases and updates its cask or formula here. Stagehand's `make release` and gtok's `scripts/update-tap.sh`, for example, commit and push the new version to this tap after the checks below pass.
 
 Checks run locally instead of on GitHub Actions. They're the same `brew` commands that Homebrew's CI runs:
 

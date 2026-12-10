@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-This is `sheatsley/homebrew-tap`, the Homebrew tap `sheatsley/tap`. It holds casks (`Casks/`) and formulas (`Formula/`) for Ryan's apps, all targeting Apple silicon Macs. Today that is Stagehand (cask and build-from-source formula) and gtok (build-from-source formula).
+This is `sheatsley/homebrew-tap`, the Homebrew tap `sheatsley/tap`. It holds casks (`Casks/`) and formulas (`Formula/`) for Ryan's apps, all targeting Apple silicon Macs. Today that is Stagehand (cask only; its build-from-source formula was dropped after 0.2.0) and gtok (build-from-source formula).
 
 ## Commands
 
