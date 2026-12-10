@@ -5,7 +5,7 @@ Open items and decisions for `sheatsley/tap`. Keep in sync with the Stagehand pr
 ## Open
 
 - [ ] Confirm whether `brew audit` accepts Stagehand's build-from-source formula (outcome not recorded). Ryan decides. If it's rejected, adjust the formula or keep only the cask, with the fix made in stagehand's `packaging/homebrew/`, not here.
-- [ ] gtok will add a formula here (from gtok's own `packaging/homebrew/`).
+- [ ] gtok formula (v0.1.0, build from source), rendered from gtok's `packaging/homebrew/gtok.rb`. Ryan to run the local checks and merge. Later releases go through gtok's `scripts/update-tap.sh`.
 
 ## Decisions
 

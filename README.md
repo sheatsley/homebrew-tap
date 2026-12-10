@@ -8,6 +8,7 @@ Install packages by their full name. This taps the repository and trusts only th
 
 ```sh
 brew install --cask sheatsley/tap/stagehand
+brew install sheatsley/tap/gtok
 ```
 
 Homebrew 6 and later ignore packages from taps you haven't trusted. To use short names (`brew install --cask stagehand`), trust the whole tap once:
@@ -22,6 +23,7 @@ In a Brewfile, declare the trust on the tap so `brew bundle cleanup` keeps it:
 ```ruby
 tap "sheatsley/tap", trusted: true
 cask "sheatsley/tap/stagehand"
+brew "sheatsley/tap/gtok"
 ```
 
 ## Packages
@@ -29,8 +31,9 @@ cask "sheatsley/tap/stagehand"
 | Package | Type | Description |
 | --- | --- | --- |
 | [Stagehand](https://github.com/sheatsley/stagehand) | cask, formula | Menu bar app that reconnects Sidecar and restores Stage Manager stages |
+| [gtok](https://github.com/sheatsley/gtok) | formula | Command-line tool that injects GPG-encrypted Keychain tokens into a single command |
 
-Apps come in two forms:
+Apps come in up to two forms:
 
 - **Cask** (`brew install --cask <name>`): installs the prebuilt app attached to the project's GitHub release.
 - **Formula** (`brew install <name>`): builds the same app from the release's source code on your Mac. This needs the Xcode Command Line Tools.
@@ -47,7 +50,7 @@ git -C "$(brew --repository sheatsley/tap)" verify-commit HEAD
 
 ## Maintaining
 
-Each project publishes its own releases and updates its cask and formula here. Stagehand's `make release`, for example, commits and pushes the new version to this tap after the checks below pass.
+Each project publishes its own releases and updates its cask and formula here. Stagehand's `make release` and gtok's `scripts/update-tap.sh`, for example, commit and push the new version to this tap after the checks below pass.
 
 Checks run locally instead of on GitHub Actions. They're the same `brew` commands that Homebrew's CI runs:
 
