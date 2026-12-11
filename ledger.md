@@ -2,9 +2,13 @@
 
 Open items and decisions for `sheatsley/tap`. Keep in sync with the Stagehand project ledger.
 
-## Open
+## Waiting on Ryan
 
-- [ ] Stagehand's next release removes `Formula/stagehand.rb` from this tap (its `update-tap.sh` deletes it since stagehand PR 3).
+None.
+
+## Done
+
+- Stagehand 0.3.0 (2026-12-10) removed `Formula/stagehand.rb`; the tap has its cask only.
 
 ## Decisions
 
