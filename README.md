@@ -8,8 +8,8 @@ Install packages by their full name. This taps the repository and trusts only th
 
 ```sh
 brew install --cask sheatsley/tap/stagehand
+brew install --cask sheatsley/tap/ledgerdemain
 brew install sheatsley/tap/gtok
-brew install sheatsley/tap/ledgerdemain
 ```
 
 Homebrew 6 and later ignore packages from taps you haven't trusted. To use short names (`brew install --cask stagehand`), trust the whole tap once:
@@ -24,8 +24,8 @@ In a Brewfile, declare the trust on the tap so `brew bundle cleanup` keeps it:
 ```ruby
 tap "sheatsley/tap", trusted: true
 cask "sheatsley/tap/stagehand"
+cask "sheatsley/tap/ledgerdemain"
 brew "sheatsley/tap/gtok"
-brew "sheatsley/tap/ledgerdemain"
 ```
 
 ## Packages
@@ -33,8 +33,8 @@ brew "sheatsley/tap/ledgerdemain"
 | Package | Type | Description |
 | --- | --- | --- |
 | [Stagehand](https://github.com/sheatsley/stagehand) | cask | Menu bar app that reconnects Sidecar and restores Stage Manager stages |
+| [Ledgerdemain](https://github.com/sheatsley/ledgerdemain) | cask | Menu bar app that syncs the work waiting on you to Reminders |
 | [gtok](https://github.com/sheatsley/gtok) | formula | Command-line tool that injects GPG-encrypted Keychain tokens into a single command |
-| [ledgerdemain](https://github.com/sheatsley/ledgerdemain) | formula | Command-line tool and background service that syncs the items waiting on you in project ledgers to Reminders |
 
 Packages come in two forms:
 
