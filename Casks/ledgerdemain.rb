@@ -1,10 +1,10 @@
 cask "ledgerdemain" do
-  version "0.2.0"
-  sha256 "318b9d739d0ba5906fc959ec40815cf0a6d6cd9e8e1cdfe7ee77ddc576309a4e"
+  version "0.4.0"
+  sha256 "dbe2f62974b5245ef26e0b985d9050f495f9687834bad74801d649eb75ea6f4d"
 
   url "https://github.com/sheatsley/ledgerdemain/releases/download/v#{version}/Ledgerdemain-#{version}.zip"
   name "Ledgerdemain"
-  desc "Menu bar app that syncs items waiting on you in project ledgers to Reminders"
+  desc "Menu bar app that syncs GitHub and Gitea issues waiting on you to Reminders"
   homepage "https://github.com/sheatsley/ledgerdemain"
 
   livecheck do
