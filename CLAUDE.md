@@ -2,7 +2,7 @@
 
 This is `sheatsley/homebrew-tap`, the Homebrew tap `sheatsley/tap`. It holds casks (`Casks/`) and formulas (`Formula/`) for Ryan's apps, all targeting Apple silicon Macs. Today that is Stagehand and Ledgerdemain (casks only; their build-from-source formulas were dropped) and gtok (build-from-source formula).
 
-Branches, pull requests and issues live on Gitea (`sheatsley/homebrew-tap`), and open work is in the issues. Gitea passes `main` on to GitHub, which is the copy Homebrew taps. `ledger.md` holds only the items waiting on Ryan, for his Reminders sync.
+Branches, pull requests and issues live on Gitea (`sheatsley/homebrew-tap`), and open work lives only in the issues. Items waiting on Ryan carry the `waiting-on-ryan` label (plus `decide` for a question); his Reminders are built from those. Gitea passes `main` on to GitHub, which is the copy Homebrew taps.
 
 ## Commands
 
