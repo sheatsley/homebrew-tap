@@ -1,6 +1,6 @@
 cask "ledgerdemain" do
-  version "0.4.0"
-  sha256 "dbe2f62974b5245ef26e0b985d9050f495f9687834bad74801d649eb75ea6f4d"
+  version "0.5.0"
+  sha256 "49e700183aefb88175733d79daa57b2f774417d8ca55093534fabe784ec02a93"
 
   url "https://github.com/sheatsley/ledgerdemain/releases/download/v#{version}/Ledgerdemain-#{version}.zip"
   name "Ledgerdemain"
