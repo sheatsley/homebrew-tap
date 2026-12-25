@@ -1,8 +1,8 @@
 class Gtok < Formula
   desc "Inject GPG-encrypted Keychain tokens into a single command"
   homepage "https://github.com/sheatsley/gtok"
-  url "https://github.com/sheatsley/gtok/archive/refs/tags/v0.1.0.tar.gz"
-  sha256 "d4e0482dca902d8cf2078e0e0659a5ecf414961432ede06efae6a0593cf84e1c"
+  url "https://github.com/sheatsley/gtok/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "d8a2071317be852f44f3703e18e41f8ae61e87d201a7c7b651f924036047c554"
   license "MIT"
 
   depends_on arch: :arm64
