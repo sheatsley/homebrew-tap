@@ -10,12 +10,16 @@ set -euo pipefail
 zero="0000000000000000000000000000000000000000"
 while read -r _ local_sha _ remote_sha; do
   [[ "$local_sha" == "$zero" ]] && continue
+  # a new ref (also refs/for/..., which opens a pull request) is all zeros here:
+  # check what it adds to main, not main's own history
   if [[ "$remote_sha" == "$zero" ]]; then
-    range="$local_sha"
+    range="refs/remotes/origin/main..$local_sha"
   else
     range="$remote_sha..$local_sha"
   fi
-  for commit in $(git rev-list "$range"); do
+  # on its own line, so that a failing rev-list stops the push
+  commits="$(git rev-list "$range")"
+  for commit in $commits; do
     status="$(git log -1 --format=%G? "$commit")"
     [[ "$status" == "G" ]] || { echo "pre-push: commit $commit is not signed by a trusted key (status '$status')" >&2; exit 1; }
   done
